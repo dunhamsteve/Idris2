@@ -17,6 +17,7 @@ totRefs defs (n :: ns)
               IsTerminating => pure rest
               Unchecked => do
                 logC "totality" 20 $ do pure $ "Totality unchecked for " ++ show !(toFullNames n)
+                setFlag emptyFC n (SetTotal Total)
                 pure rest
               _ => case rest of
                           NotTerminating (BadCall ns)
